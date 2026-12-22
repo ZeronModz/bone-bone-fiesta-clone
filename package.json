@@ -1,0 +1,12 @@
+{
+  "name": "bone-bone-fiesta-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fan-made playable web clone of Bone Bone Fiesta slot mechanics — original code and artwork.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/engine.test.mjs",
+    "sim": "node tests/rtp.mjs"
+  }
+}

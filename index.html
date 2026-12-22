@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#12062a">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Bone Bone Fiesta — a fan-made, play-money web clone of the Day-of-the-Dead slot. 20 paylines, cascading reels, golden multipliers, Skull Wilds, free games and a 10,000× max win.">
+  <title>Bone Bone Fiesta — Fan Clone</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lilita-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="app" class="stage" data-mode="base">
+      <!-- ============ BACKGROUND ============ -->
+      <div class="bg-layer" aria-hidden="true">
+        <img id="bgBase" class="bg-img is-active" src="assets/fiesta-bg.svg" alt="" draggable="false">
+        <img id="bgFree" class="bg-img" src="assets/free-bg.svg" alt="" draggable="false">
+        <div class="bg-shade"></div>
+        <div class="bg-vignette"></div>
+      </div>
+      <div class="petals" id="petals" aria-hidden="true"></div>
+      <div class="ambient-glow" aria-hidden="true"></div>
+
+      <!-- ============ TOP BAR ============ -->
+      <header class="topbar">
+        <div class="brand" aria-label="Bone Bone Fiesta, fan-made clone">
+          <div class="brand-mark" id="brandMark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <span class="brand-line">BONE BONE</span>
+            <span class="brand-fiesta">FIESTA</span>
+          </div>
+          <span class="clone-tag">FAN<br>CLONE</span>
+        </div>
+        <div class="top-actions">
+          <button id="topHelpBtn" class="icon-btn" type="button" aria-label="Help and paytable" title="Help &amp; Paytable">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19M8.5 7.5h6M8.5 11h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </button>
+          <button id="topSettingsBtn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 13.5c.1-.5.1-1 0-1.5l1.7-1.3-1.8-3.1-2 .8c-.4-.3-.8-.6-1.3-.8l-.3-2.1h-3.6l-.3 2.1c-.5.2-.9.5-1.3.8l-2-.8L6.7 10.7 8.4 12c-.1.5-.1 1 0 1.5l-1.7 1.3 1.8 3.1 2-.8c.4.3.8.6 1.3.8l.3 2.1h3.6l.3-2.1c.5-.2.9-.5 1.3-.8l2 .8 1.8-3.1-1.7-1.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ============ HUD ============ -->
+      <section class="hud" aria-label="Game statistics">
+        <div class="stat">
+          <span class="stat-label">BALANCE</span>
+          <span class="stat-value" id="balanceVal">$1,000.00</span>
+        </div>
+        <div class="stat stat-win" id="winStat">
+          <span class="stat-label">WIN</span>
+          <span class="stat-value" id="winVal">$0.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">BET</span>
+          <span class="stat-value" id="betVal">$1.00</span>
+        </div>
+      </section>
+
+      <!-- ============ INFO STRIP ============ -->
+      <div class="info-strip" id="infoStrip" aria-live="polite">
+        <span class="info-dot" aria-hidden="true"></span>
+        <span id="infoStripText">20 PAYLINES • CASCADES • GOLDEN FRAMES • SKULL WILD</span>
+      </div>
+
+      <!-- ============ REELS ============ -->
+      <section class="reel-area" id="reelArea" aria-label="Slot reels">
+        <div class="reel-glow" aria-hidden="true"></div>
+        <div class="reel-wrap" id="reelWrap">
+          <div class="reel-corner tl" aria-hidden="true"></div>
+          <div class="reel-corner tr" aria-hidden="true"></div>
+          <div class="reel-corner bl" aria-hidden="true"></div>
+          <div class="reel-corner br" aria-hidden="true"></div>
+          <div class="reels" id="reels" role="img" aria-label="5 by 3 slot reels">
+            <div class="reel" data-reel="0"></div>
+            <div class="reel" data-reel="1"></div>
+            <div class="reel" data-reel="2"></div>
+            <div class="reel" data-reel="3"></div>
+            <div class="reel" data-reel="4"></div>
+          </div>
+          <svg id="lineLayer" class="line-layer" viewBox="0 0 420 318" aria-hidden="true"></svg>
+          <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+          <div id="ticker" class="win-ticker" aria-live="polite"></div>
+          <div id="skullCallout" class="skull-callout" aria-live="assertive"></div>
+          <div id="multBurst" class="mult-burst" aria-hidden="true">
+            <span class="mb-label" id="multBurstLabel">GOLDEN MULTIPLIER</span>
+            <span class="mb-value" id="multBurstValue">×2</span>
+            <span class="mb-sub" id="multBurstSub"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURE BAR ============ -->
+      <section class="feature-bar" id="featureBar" aria-label="Feature controls">
+        <button id="buyBtn" class="buy-btn" type="button" aria-label="Buy free game feature for 75 times bet">
+          <span class="buy-icon" id="buyIcon" aria-hidden="true"></span>
+          <span class="buy-text"><strong>BUY FREE GAME</strong><small id="buyCostLabel">75× BET • $75.00</small></span>
+        </button>
+        <div class="feature-ticker" id="featureTicker" aria-hidden="true">
+          <span class="ft-chip ft-a">GOLDEN × MULTIPLIERS</span>
+          <span class="ft-chip ft-b">SKULL WILDS</span>
+          <span class="ft-chip ft-c">CASCADING WINS</span>
+        </div>
+        <div id="freeHud" class="free-hud" hidden>
+          <div class="free-stat">
+            <span class="fs-label">SPINS LEFT</span>
+            <span class="fs-value" id="freeSpinsLeft">15</span>
+          </div>
+          <div class="free-stat">
+            <span class="fs-label">MULTIPLIER</span>
+            <span class="fs-value fs-gold" id="freeMultVal">×1</span>
+          </div>
+          <div class="free-stat">
+            <span class="fs-label">FREE WIN</span>
+            <span class="fs-value" id="freeWinVal">$0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTROLS ============ -->
+      <section class="controls" id="controls" aria-label="Game controls">
+        <div class="utility-row">
+          <button id="infoBtn" class="util-btn" type="button" aria-label="Game info and paytable">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5V17M12 7.3v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Info</span>
+          </button>
+          <button id="autoBtn" class="util-btn" type="button" aria-label="Autoplay">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.5A8 8 0 0 0 5.7 7.2L4 9M4 4.5V9h4.5M5 15.5a8 8 0 0 0 13.3 1.3L20 15M20 19.5V15h-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="autoBtnLabel">Auto</span>
+          </button>
+          <button id="speedBtn" class="util-btn speed-btn" type="button" aria-label="Game speed">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h5.5L10 21.5l8.5-11.5H13l0-7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span id="speedBtnLabel">Normal</span>
+          </button>
+          <button id="soundBtn" class="util-btn" type="button" aria-label="Toggle sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="sound-waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="sound-mute" d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="soundBtnLabel">Sound</span>
+          </button>
+        </div>
+        <div class="main-controls">
+          <div class="bet-cluster" aria-label="Bet controls">
+            <button id="betDownBtn" class="round-btn small" type="button" aria-label="Decrease bet">−</button>
+            <button id="betBox" class="bet-box" type="button" aria-label="Total bet, tap to change">
+              <span class="bet-label">TOTAL BET</span>
+              <span class="bet-val" id="betBoxVal">$1.00</span>
+            </button>
+            <button id="betUpBtn" class="round-btn small" type="button" aria-label="Increase bet">+</button>
+          </div>
+          <button id="spinBtn" class="spin-btn" type="button" aria-label="Spin the reels">
+            <span class="spin-ring" aria-hidden="true"></span>
+            <span class="spin-inner">
+              <svg class="spin-arrow" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 11a21 21 0 1 1-18.5 11.2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M8 12l8.5 12.5L30 17" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="spin-stop-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="18" width="28" height="28" rx="6" fill="currentColor"/></svg>
+            </span>
+            <span id="spinAutoCount" class="spin-auto-count" hidden></span>
+          </button>
+          <div class="side-info" aria-label="Game facts">
+            <span class="side-lines">20 LINES</span>
+            <span class="side-max">MAX WIN<br><strong>10,000×</strong></span>
+          </div>
+        </div>
+        <div class="control-hint" id="controlHint">Press SPIN — winning symbols pop and cascades drop in!</div>
+      </section>
+
+      <footer class="stage-footer">
+        <span>Fan-made play-money clone</span>
+        <span class="footer-dot">•</span>
+        <span>Not affiliated with the original rights holders</span>
+      </footer>
+
+      <!-- ============ START OVERLAY ============ -->
+      <div id="startOverlay" class="overlay start-overlay show" role="dialog" aria-modal="true" aria-label="Welcome to Bone Bone Fiesta fan clone">
+        <div class="start-rays" aria-hidden="true"></div>
+        <div class="start-bokeh" aria-hidden="true"></div>
+        <div class="start-inner">
+          <div class="start-badge">FAN-MADE PLAYABLE CLONE</div>
+          <div class="start-skull" id="startSkull" aria-hidden="true"></div>
+          <h1 class="start-title"><span>BONE BONE</span><em>FIESTA</em></h1>
+          <p class="start-sub">A Day-of-the-Dead fiesta of cascades, golden multipliers and Skull Wilds.</p>
+          <div class="start-chips">
+            <span>20 PAYLINES</span><span>CASCADES</span><span>GOLDEN ×</span><span>SKULL WILD</span><span>FREE GAMES</span>
+          </div>
+          <button id="enterBtn" class="enter-btn" type="button">
+            <span>ENTER THE FIESTA</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="start-note">Play-money demo • No real-money gambling<br>Original code, art &amp; sound • Not affiliated with Yellow Bat</p>
+        </div>
+      </div>
+
+      <!-- ============ INFO / HELP MODAL ============ -->
+      <div id="infoModal" class="overlay modal-overlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle" aria-hidden="true">
+        <div class="sheet info-sheet" role="document">
+          <button class="modal-close" type="button" data-close="infoModal" aria-label="Close">×</button>
+          <div class="sheet-head">
+            <span class="sheet-kicker">FIESTA FIELD GUIDE</span>
+            <h2 id="infoTitle">Game Info</h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Information sections">
+            <button class="tab-btn is-active" type="button" data-tab="how" role="tab" aria-selected="true">How to Play</button>
+            <button class="tab-btn" type="button" data-tab="paytable" role="tab" aria-selected="false">Paytable</button>
+            <button class="tab-btn" type="button" data-tab="paylines" role="tab" aria-selected="false">Paylines</button>
+          </div>
+          <div class="sheet-body" id="infoBody">
+            <div class="tab-panel is-active" data-panel="how" id="howPanel"></div>
+            <div class="tab-panel" data-panel="paytable" id="paytablePanel"></div>
+            <div class="tab-panel" data-panel="paylines" id="paylinesPanel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SETTINGS MODAL ============ -->
+      <div id="settingsModal" class="overlay modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+        <div class="sheet settings-sheet" role="document">
+          <button class="modal-close" type="button" data-close="settingsModal" aria-label="Close">×</button>
+          <div class="sheet-head">
+            <span class="sheet-kicker">YOUR FIESTA</span>
+            <h2 id="settingsTitle">Settings</h2>
+          </div>
+          <div class="sheet-body settings-body">
+            <label class="setting-row" for="setSfx">
+              <span><strong>Sound effects</strong><small>Reels, wins and fanfares</small></span>
+              <input type="checkbox" id="setSfx" class="switch" checked>
+            </label>
+            <label class="setting-row" for="setMusic">
+              <span><strong>Music</strong><small>Live fiesta soundtrack</small></span>
+              <input type="checkbox" id="setMusic" class="switch" checked>
+            </label>
+            <div class="setting-row">
+              <span><strong>Game speed</strong><small>Normal, Quick or Turbo</small></span>
+              <div class="segmented" id="setSpeed" role="group" aria-label="Default game speed">
+                <button type="button" data-speed="normal" class="is-active">Normal</button>
+                <button type="button" data-speed="quick">Quick</button>
+                <button type="button" data-speed="turbo">Turbo</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span><strong>Demo balance</strong><small>Play money only — never real cash</small></span>
+              <button type="button" id="resetBalanceBtn" class="ghost-btn">Reset to $1,000</button>
+            </div>
+            <p class="legal-note">This is an unofficial, fan-made clone built for learning and entertainment. It uses original code, vector artwork and synthesised audio. No real-money gambling is offered.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ BUY FEATURE MODAL ============ -->
+      <div id="buyModal" class="overlay modal-overlay" role="dialog" aria-modal="true" aria-labelledby="buyTitle" aria-hidden="true">
+        <div class="sheet buy-sheet" role="document">
+          <button class="modal-close" type="button" data-close="buyModal" aria-label="Close">×</button>
+          <div class="buy-art" id="buyArt" aria-hidden="true"></div>
+          <span class="sheet-kicker">SKIP THE WAIT</span>
+          <h2 id="buyTitle">BUY FREE GAME</h2>
+          <p class="buy-copy">Get <strong>15 free spins</strong> instantly. Golden multipliers you collect stay with you for the entire bonus — and scatters can retrigger more spins.</p>
+          <div class="buy-summary">
+            <div><span>Cost</span><strong id="buyCost">$75.00</strong></div>
+            <div><span>Free Spins</span><strong>15</strong></div>
+            <div><span>Max Win</span><strong>10,000×</strong></div>
+          </div>
+          <div class="sheet-actions">
+            <button type="button" class="ghost-btn" data-close="buyModal">Cancel</button>
+            <button type="button" id="buyConfirmBtn" class="primary-btn">BUY &amp; PLAY</button>
+          </div>
+          <p class="buy-note">The buy price is 75× your current total bet and is deducted from your demo balance immediately. Free spins are played at the bet active at purchase.</p>
+        </div>
+      </div>
+
+      <!-- ============ AUTOPLAY MODAL ============ -->
+      <div id="autoModal" class="overlay modal-overlay" role="dialog" aria-modal="true" aria-labelledby="autoTitle" aria-hidden="true">
+        <div class="sheet auto-sheet" role="document">
+          <button class="modal-close" type="button" data-close="autoModal" aria-label="Close">×</button>
+          <div class="sheet-head">
+            <span class="sheet-kicker">HANDS-FREE</span>
+            <h2 id="autoTitle">Auto Spin</h2>
+          </div>
+          <p class="sheet-desc">Choose how many paid spins to run. Free spins always play out in full before autoplay continues.</p>
+          <div id="autoOptions" class="auto-options" role="group" aria-label="Number of automatic spins"></div>
+          <p id="autoNote" class="sheet-desc small"></p>
+          <div class="sheet-actions">
+            <button type="button" id="autoStopBtn" class="ghost-btn danger" hidden>Stop Autoplay</button>
+            <button type="button" id="autoStartBtn" class="primary-btn">START AUTOPLAY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ FREE GAME INTRO ============ -->
+      <div id="freeIntro" class="overlay feature-overlay" role="dialog" aria-modal="true" aria-label="Free game award" aria-hidden="true">
+        <div class="feature-rays" aria-hidden="true"></div>
+        <div class="feature-card free-intro-card">
+          <div class="feature-ribbon" id="freeIntroRibbon">SCATTER BONUS</div>
+          <div class="free-intro-skull" id="freeIntroSkull" aria-hidden="true"></div>
+          <h2>¡FIESTA<br><em>FREE GAME!</em></h2>
+          <div class="free-intro-spins"><span id="freeIntroSpins">15</span><small>FREE SPINS</small></div>
+          <p class="free-intro-copy">Collect golden multipliers — they stick for the whole bonus!</p>
+          <div class="feature-tap">TAP TO CONTINUE</div>
+        </div>
+      </div>
+
+      <!-- ============ BIG WIN CELEBRATION ============ -->
+      <div id="bigWin" class="overlay celebration" role="dialog" aria-modal="true" aria-label="Big win celebration" aria-hidden="true">
+        <div class="celebration-rays" aria-hidden="true"></div>
+        <div class="celebration-glow" aria-hidden="true"></div>
+        <div class="celebration-inner">
+          <div class="bw-kicker" id="bwKicker">¡INCREÍBLE!</div>
+          <h2 class="bw-title" id="bwTitle">BIG WIN</h2>
+          <div class="bw-amount" id="bwAmount">$0.00</div>
+          <div class="bw-sub" id="bwSub"></div>
+          <div class="feature-tap">TAP TO CONTINUE</div>
+        </div>
+        <div id="bwConfetti" class="confetti" aria-hidden="true"></div>
+      </div>
+
+      <!-- ============ FREE GAME RESULT ============ -->
+      <div id="freeResult" class="overlay feature-overlay" role="dialog" aria-modal="true" aria-label="Free game result" aria-hidden="true">
+        <div class="feature-rays" aria-hidden="true"></div>
+        <div class="feature-card free-result-card">
+          <div class="feature-ribbon" id="freeResultRibbon">FREE GAME COMPLETE</div>
+          <h2 id="freeResultTitle">¡BUEN TRABAJO!</h2>
+          <div class="free-result-amount" id="freeResultAmount">$0.00</div>
+          <div class="free-result-tier" id="freeResultTier"></div>
+          <div class="result-stats">
+            <div><span>SPINS PLAYED</span><strong id="freeResultSpins">0</strong></div>
+            <div><span>FINAL MULTIPLIER</span><strong id="freeResultMult">×1</strong></div>
+            <div><span>RETRIGGER SPINS</span><strong id="freeResultRetriggers">0</strong></div>
+          </div>
+          <button type="button" id="freeCollectBtn" class="primary-btn">COLLECT</button>
+          <div class="feature-tap">or tap anywhere to continue</div>
+        </div>
+      </div>
+
+      <!-- ============ TOAST ============ -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="srLive" class="visually-hidden" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <noscript>This game needs JavaScript enabled to run.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
